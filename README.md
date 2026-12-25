@@ -12,4 +12,4 @@ API 키는 저장소 코드에 절대 저장하지 않고, **본인 브라우저
 2. 아래 도메인을 사용하는 지도의 허용 도메인에 등록
    - **카카오맵**: [카카오 디벨로퍼스](https://developers.kakao.com/) → 내 애플리케이션 → 플랫폼 → Web 도메인 → `https://ilghulee90.github.io`
    - **네이버지도**: [네이버 클라우드 플랫폼](https://www.ncloud.com/) → Maps → Application → Web 서비스 URL → `https://ilghulee90.github.io`
-3. 배포된 페이지(`https://ilghulee90.github.io/auction-map/`)에서 **⚙️ 키 설정** 버튼을 눌러 발급받은 키를 입력하면 바로 실제 지도 위에 말풍선 핀이 뜹니다.
+3. 배포된 페이지(`https://ilghulee90.github.io/Map/`)에서 **⚙️ 키 설정** 버튼을 눌러 발급받은 키를 입력하면 바로 실제 지도 위에 말풍선 핀이 뜹니다.
