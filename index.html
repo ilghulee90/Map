@@ -199,7 +199,7 @@ async function initMap() {
       });
     } else {
       if (!window.naver?.maps?.Map) {
-        await loadScript(`https://oapi.map.naver.com/openapi/v3/maps.js?ncpClientId=${encodeURIComponent(key)}`);
+        await loadScript(`https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(key)}`);
       }
       state.map = new window.naver.maps.Map($("map"), {
         center: new window.naver.maps.LatLng(37.5665, 126.978),
