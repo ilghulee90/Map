@@ -153,6 +153,14 @@
   </div>
 
 <script>
+const qs = new URLSearchParams(location.search);
+const qLat = parseFloat(qs.get("lat"));
+const qLng = parseFloat(qs.get("lng"));
+const qLabel = qs.get("label") || "";
+const hasTarget = Number.isFinite(qLat) && Number.isFinite(qLng);
+const targetLat = hasTarget ? qLat : 37.5665;
+const targetLng = hasTarget ? qLng : 126.978;
+
 const state = {
   provider: localStorage.getItem("amap_provider") || "kakao",
   kakaoKey: localStorage.getItem("amap_kakao_key") || "",
@@ -192,19 +200,39 @@ async function initMap() {
         await loadScript(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false`);
       }
       window.kakao.maps.load(() => {
+        const kPos = new window.kakao.maps.LatLng(targetLat, targetLng);
         state.map = new window.kakao.maps.Map($("map"), {
-          center: new window.kakao.maps.LatLng(37.5665, 126.978),
-          level: 7,
+          center: kPos,
+          level: hasTarget ? 3 : 7,
         });
+        if (hasTarget) {
+          const mk = new window.kakao.maps.Marker({ position: kPos, map: state.map });
+          if (qLabel) {
+            const iw = new window.kakao.maps.InfoWindow({
+              content: `<div style="padding:5px 9px;font-size:12px;font-weight:800;color:#0f172a;white-space:nowrap">${qLabel.replace(/</g,"&lt;")}</div>`,
+            });
+            iw.open(state.map, mk);
+          }
+        }
       });
     } else {
       if (!window.naver?.maps?.Map) {
         await loadScript(`https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(key)}`);
       }
+      const nPos = new window.naver.maps.LatLng(targetLat, targetLng);
       state.map = new window.naver.maps.Map($("map"), {
-        center: new window.naver.maps.LatLng(37.5665, 126.978),
-        zoom: 12,
+        center: nPos,
+        zoom: hasTarget ? 17 : 12,
       });
+      if (hasTarget) {
+        const mk = new window.naver.maps.Marker({ position: nPos, map: state.map });
+        if (qLabel) {
+          const iw = new window.naver.maps.InfoWindow({
+            content: `<div style="padding:5px 9px;font-size:12px;font-weight:800;color:#0f172a;white-space:nowrap">${qLabel.replace(/</g,"&lt;")}</div>`,
+          });
+          iw.open(state.map, mk);
+        }
+      }
     }
   } catch (e) {
     $("emptyBanner").classList.remove("hidden");
